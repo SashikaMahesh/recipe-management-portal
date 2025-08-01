@@ -10,7 +10,7 @@ const router = express.Router();
 router.post(
   "/register",
   [
-    body("username").islength({ min: 3 }).trim(),
+    body("username").isLength({ min: 3 }).trim(),
     body("email").isEmail().normalizeEmail(),
     body("password").isLength({ min: 6 }),
   ],
