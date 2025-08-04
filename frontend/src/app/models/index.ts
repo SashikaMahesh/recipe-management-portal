@@ -78,6 +78,12 @@ export interface AuthResponse{
     token:string;
     user:User;
 }
+export interface RecipeListResponse {
+  recipes: Recipe[];
+  currentPage: number;
+  totalPages: number;
+  totalRecipes: number;
+}
 export interface RatingListResponse{
     ratings: Rating[];
     currentPage: number;
