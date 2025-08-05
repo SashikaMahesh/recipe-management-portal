@@ -1,0 +1,58 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a routerLink="/" class="brand-link">
+        <mat-icon>restaurant</mat-icon>
+        <span>Recipe Portal</span>
+      </a>
+    </div>
+
+    <div class="nav-links">
+      <a mat-button routerLink="/recipes" routerLinkActive="active">
+        <mat-icon>list</mat-icon>
+        Recipes
+      </a>
+      
+      <ng-container *ngIf="currentUser">
+        <a mat-button routerLink="/create-recipe" routerLinkActive="active">
+          <mat-icon>add</mat-icon>
+          Add Recipe
+        </a>
+        
+        <a mat-button routerLink="/my-recipes" routerLinkActive="active">
+          <mat-icon>book</mat-icon>
+          My Recipes
+        </a>
+
+        <a *ngIf="currentUser.role === 'admin'" mat-button routerLink="/admin" routerLinkActive="active">
+          <mat-icon>admin_panel_settings</mat-icon>
+          Admin
+        </a>
+
+        <button mat-button [matMenuTriggerFor]="userMenu">
+          <mat-icon>account_circle</mat-icon>
+          {{ currentUser.username }}
+        </button>
+        
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            Logout
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <ng-container *ngIf="!currentUser">
+        <a mat-button routerLink="/login" routerLinkActive="active">
+          <mat-icon>login</mat-icon>
+          Login
+        </a>
+        
+        <a mat-button routerLink="/register" routerLinkActive="active">
+          <mat-icon>person_add</mat-icon>
+          Register
+        </a>
+      </ng-container>
+    </div>
+  </div>
+</mat-toolbar>
