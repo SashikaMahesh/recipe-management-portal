@@ -6,12 +6,16 @@ import { AppComponent } from './app.component';
 import { NavigationComponent } from './navigation/navigation.component';
 import { LoginComponent } from './components/login/login.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { RecipeListComponent } from './components/recipe-list/recipe-list.component';
+import { RecipeCardComponent } from './components/recipe-card/recipe-card.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     NavigationComponent,
-    LoginComponent
+    LoginComponent,
+    RecipeListComponent,
+    RecipeCardComponent
   ],
   imports: [
     BrowserModule,

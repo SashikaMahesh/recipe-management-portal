@@ -1,0 +1,50 @@
+<mat-card class="recipe-card" routerLink="/recipes/{{ recipe._id }}">
+  <div class="card-image-container">
+    <img [src]="getPrimaryImage()" [alt]="recipe.title" class="card-image">
+    <div class="image-overlay">
+      <mat-chip-list class="tag-chips">
+        <mat-chip *ngFor="let tag of recipe.tags.slice(0, 2)">{{ tag }}</mat-chip>
+      </mat-chip-list>
+    </div>
+  </div>
+
+  <mat-card-content class="card-content">
+    <h3 class="recipe-title">{{ recipe.title }}</h3>
+    <p class="recipe-description">{{ recipe.description | slice:0:100 }}...</p>
+    
+    <div class="recipe-meta">
+      <div class="rating">
+        <mat-icon *ngFor="let star of getRatingStars()" class="star-icon">{{ star }}</mat-icon>
+        <span class="rating-text">({{ recipe.totalRatings }})</span>
+      </div>
+      
+      <div class="recipe-info">
+        <span class="info-item">
+          <mat-icon>schedule</mat-icon>
+          {{ recipe.cookingTime }}min
+        </span>
+        
+        <span class="info-item">
+          <mat-icon>people</mat-icon>
+          {{ recipe.servings }}
+        </span>
+        
+        <mat-chip [color]="getDifficultyColor()" selected>
+          {{ recipe.difficulty | titlecase }}
+        </mat-chip>
+      </div>
+    </div>
+
+    <div class="recipe-footer">
+      <div class="author">
+        <mat-icon>person</mat-icon>
+        <span>{{ recipe.author.username }}</span>
+      </div>
+      
+      <div class="category">
+        <mat-icon>category</mat-icon>
+        <span>{{ recipe.category.name }}</span>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
