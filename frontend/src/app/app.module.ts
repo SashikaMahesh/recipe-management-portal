@@ -8,6 +8,7 @@ import { LoginComponent } from './components/login/login.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { RecipeListComponent } from './components/recipe-list/recipe-list.component';
 import { RecipeCardComponent } from './components/recipe-card/recipe-card.component';
+import { RecipeDetailComponent } from './components/recipe-detail/recipe-detail.component';
 
 @NgModule({
   declarations: [
@@ -15,7 +16,8 @@ import { RecipeCardComponent } from './components/recipe-card/recipe-card.compon
     NavigationComponent,
     LoginComponent,
     RecipeListComponent,
-    RecipeCardComponent
+    RecipeCardComponent,
+    RecipeDetailComponent
   ],
   imports: [
     BrowserModule,
