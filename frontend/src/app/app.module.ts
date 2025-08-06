@@ -11,6 +11,7 @@ import { RecipeCardComponent } from './components/recipe-card/recipe-card.compon
 import { RecipeDetailComponent } from './components/recipe-detail/recipe-detail.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { RegisterComponent } from './components/auth/register/register/register.component';
+import { HomeComponent } from './components/home/home/home.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { RegisterComponent } from './components/auth/register/register/register.
     RecipeCardComponent,
     RecipeDetailComponent,
     RatingComponent,
-    RegisterComponent
+    RegisterComponent,
+    HomeComponent
   ],
   imports: [
     BrowserModule,
