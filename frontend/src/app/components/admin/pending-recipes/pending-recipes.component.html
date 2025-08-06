@@ -1,0 +1,154 @@
+<div class="pending-recipes-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Pending Recipes</h1>
+      <p>Review and moderate recipe submissions</p>
+    </div>
+    
+    <div class="header-stats">
+      <mat-chip-list>
+        <mat-chip color="accent" selected>
+          {{ pendingRecipes.length }} pending
+        </mat-chip>
+      </mat-chip-list>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && pendingRecipes.length === 0" class="empty-state">
+    <mat-icon>done_all</mat-icon>
+    <h3>All caught up!</h3>
+    <p>No recipes are currently pending review.</p>
+  </div>
+
+  <!-- Pending Recipes List -->
+  <div *ngIf="!isLoading && pendingRecipes.length > 0" class="recipes-list">
+    <mat-card *ngFor="let recipe of pendingRecipes" class="recipe-review-card">
+      <div class="recipe-header">
+        <div class="recipe-image">
+          <img [src]="getPrimaryImage(recipe)" [alt]="recipe.title">
+        </div>
+        
+        <div class="recipe-basic-info">
+          <h2>{{ recipe.title }}</h2>
+          <p class="description">{{ recipe.description }}</p>
+          
+          <div class="recipe-meta">
+            <div class="meta-item">
+              <mat-icon>person</mat-icon>
+              <span>{{ recipe.author.username }}</span>
+            </div>
+            
+            <div class="meta-item">
+              <mat-icon>schedule</mat-icon>
+              <span>{{ recipe.createdAt | date:'medium' }}</span>
+            </div>
+            
+            <div class="meta-item">
+              <mat-icon>category</mat-icon>
+              <span>{{ recipe.category.name }}</span>
+            </div>
+          </div>
+
+          <div class="recipe-tags">
+            <mat-chip-list>
+              <mat-chip *ngFor="let tag of recipe.tags">{{ tag | titlecase }}</mat-chip>
+            </mat-chip-list>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="recipe-details">
+        <div class="recipe-info-grid">
+          <div class="info-section">
+            <h4>
+              <mat-icon>schedule</mat-icon>
+              Cooking Info
+            </h4>
+            <div class="info-items">
+              <div class="info-item">
+                <span class="label">Cooking Time:</span>
+                <span class="value">{{ recipe.cookingTime }} minutes</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Servings:</span>
+                <span class="value">{{ recipe.servings }}</span>
+              </div>
+              <div class="info-item">
+                <span class="label">Difficulty:</span>
+                <span class="value">{{ recipe.difficulty | titlecase }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4>
+              <mat-icon>shopping_cart</mat-icon>
+              Ingredients ({{ recipe.ingredients.length }})
+            </h4>
+            <div class="ingredients-preview">
+              <div *ngFor="let ingredient of recipe.ingredients.slice(0, 3)" class="ingredient-item">
+                {{ ingredient.quantity }} {{ ingredient.unit }} {{ ingredient.name }}
+              </div>
+              <div *ngIf="recipe.ingredients.length > 3" class="more-items">
+                +{{ recipe.ingredients.length - 3 }} more...
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4>
+              <mat-icon>list_alt</mat-icon>
+              Instructions ({{ recipe.steps.length }} steps)
+            </h4>
+            <div class="steps-preview">
+              <div *ngFor="let step of recipe.steps.slice(0, 2)" class="step-item">
+                <span class="step-number">{{ step.stepNumber }}</span>
+                <span class="step-text">{{ step.instruction | slice:0:80 }}...</span>
+              </div>
+              <div *ngIf="recipe.steps.length > 2" class="more-items">
+                +{{ recipe.steps.length - 2 }} more steps...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <mat-card-actions class="review-actions">
+        <div class="action-buttons">
+          <button mat-button [routerLink]="['/recipes', recipe._id]" target="_blank">
+            <mat-icon>visibility</mat-icon>
+            View Details
+          </button>
+        </div>
+
+        <div class="review-buttons">
+          <button mat-raised-button color="warn" 
+                  (click)="rejectRecipe(recipe)"
+                  [disabled]="isProcessing(recipe._id)">
+            <mat-spinner *ngIf="isProcessing(recipe._id)" diameter="16"></mat-spinner>
+            <mat-icon *ngIf="!isProcessing(recipe._id)">close</mat-icon>
+            Reject
+          </button>
+          
+          <button mat-raised-button color="primary" 
+                  (click)="approveRecipe(recipe)"
+                  [disabled]="isProcessing(recipe._id)">
+            <mat-spinner *ngIf="isProcessing(recipe._id)" diameter="16"></mat-spinner>
+            <mat-icon *ngIf="!isProcessing(recipe._id)">check</mat-icon>
+            Approve
+          </button>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
