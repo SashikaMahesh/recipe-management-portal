@@ -10,6 +10,7 @@ import { RecipeListComponent } from './components/recipe-list/recipe-list.compon
 import { RecipeCardComponent } from './components/recipe-card/recipe-card.component';
 import { RecipeDetailComponent } from './components/recipe-detail/recipe-detail.component';
 import { RatingComponent } from './components/rating/rating.component';
+import { RegisterComponent } from './components/auth/register/register/register.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { RatingComponent } from './components/rating/rating.component';
     RecipeListComponent,
     RecipeCardComponent,
     RecipeDetailComponent,
-    RatingComponent
+    RatingComponent,
+    RegisterComponent
   ],
   imports: [
     BrowserModule,
