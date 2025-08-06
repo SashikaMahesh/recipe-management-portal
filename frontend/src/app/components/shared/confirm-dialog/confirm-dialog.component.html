@@ -1,0 +1,29 @@
+<div class="confirm-dialog">
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+  
+  <mat-dialog-content>
+    <p>{{ data.message }}</p>
+    
+    <mat-form-field *ngIf="data.requireComment" appearance="outline" class="full-width">
+      <mat-label>Comment</mat-label>
+      <textarea matInput [formControl]="commentControl" rows="3" 
+                placeholder="Please provide a reason..."></textarea>
+      <mat-error *ngIf="commentControl.hasError('required')">
+        Comment is required
+      </mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">
+      {{ data.cancelText }}
+    </button>
+    
+    <button mat-raised-button 
+            [color]="data.confirmText === 'Delete' || data.confirmText === 'Reject' ? 'warn' : 'primary'"
+            (click)="onConfirm()"
+            [disabled]="data.requireComment && commentControl.invalid">
+      {{ data.confirmText }}
+    </button>
+  </mat-dialog-actions>
+</div>

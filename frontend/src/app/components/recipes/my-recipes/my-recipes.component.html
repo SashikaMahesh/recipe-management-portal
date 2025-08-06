@@ -1,0 +1,126 @@
+<div class="my-recipes-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>My Recipes</h1>
+      <p>Manage and track your recipe submissions</p>
+    </div>
+    
+    <div class="header-actions">
+      <button mat-raised-button color="primary" routerLink="/create-recipe">
+        <mat-icon>add</mat-icon>
+        New Recipe
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <div class="filters-row">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" 
+                 placeholder="Search your recipes...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="status-field">
+          <mat-label>Status</mat-label>
+          <mat-select [(value)]="selectedStatus" (selectionChange)="onStatusChange()">
+            <mat-option *ngFor="let option of statusOptions" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Recipe List -->
+  <div *ngIf="!isLoading" class="recipes-container">
+    <div *ngIf="filteredRecipes.length === 0" class="empty-state">
+      <mat-icon>recipe_long</mat-icon>
+      <h3>{{ recipes.length === 0 ? 'No recipes yet' : 'No recipes match your filters' }}</h3>
+      <p>{{ recipes.length === 0 ? 'Create your first recipe to get started!' : 'Try adjusting your search or filters' }}</p>
+      <button *ngIf="recipes.length === 0" mat-raised-button color="primary" routerLink="/create-recipe">
+        <mat-icon>add</mat-icon>
+        Create Recipe
+      </button>
+    </div>
+
+    <div *ngIf="filteredRecipes.length > 0" class="recipes-grid">
+      <mat-card *ngFor="let recipe of filteredRecipes" class="recipe-card">
+        <div class="card-image" [routerLink]="['/recipes', recipe._id]">
+          <img [src]="getPrimaryImage(recipe)" [alt]="recipe.title">
+          <div class="status-badge">
+            <mat-chip [color]="getStatusColor(recipe.status)" selected>
+              {{ recipe.status | titlecase }}
+            </mat-chip>
+          </div>
+        </div>
+
+        <mat-card-content>
+          <h3 class="recipe-title" [routerLink]="['/recipes', recipe._id]">{{ recipe.title }}</h3>
+          <p class="recipe-description">{{ recipe.description | slice:0:100 }}...</p>
+          
+          <div class="recipe-meta">
+            <div class="meta-info">
+              <span class="info-item">
+                <mat-icon>schedule</mat-icon>
+                {{ recipe.cookingTime }}min
+              </span>
+              
+              <span class="info-item">
+                <mat-icon>people</mat-icon>
+                {{ recipe.servings }}
+              </span>
+              
+              <span class="info-item">
+                <mat-icon>star</mat-icon>
+                {{ recipe.averageRating | number:'1.1-1' }} ({{ recipe.totalRatings }})
+              </span>
+            </div>
+
+            <div class="recipe-stats">
+              <span class="views">
+                <mat-icon>visibility</mat-icon>
+                {{ recipe.views }} views
+              </span>
+            </div>
+          </div>
+
+          <div *ngIf="recipe.adminReview && recipe.status === 'rejected'" class="admin-review">
+            <div class="review-header">
+              <mat-icon color="warn">info</mat-icon>
+              <strong>Admin Review:</strong>
+            </div>
+            <p>{{ recipe.adminReview.comments }}</p>
+            <small>Reviewed on {{ recipe.adminReview.reviewDate | date:'shortDate' }}</small>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="card-actions">
+          <button mat-button [routerLink]="['/recipes', recipe._id]">
+            <mat-icon>visibility</mat-icon>
+            View
+          </button>
+          
+          <button mat-button (click)="editRecipe(recipe._id)">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+          
+          <button mat-button color="warn" (click)="deleteRecipe(recipe)">
+            <mat-icon>delete</mat-icon>
+            Delete
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>
