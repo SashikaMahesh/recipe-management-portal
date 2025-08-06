@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
-import { RecipeService } from '../../services/recipe.service';
-import { CategoryService } from '../../services/category.service';
-import { Recipe, Category } from '../../models';
-
+import { RecipeService } from '../../../services/recipe.service';
+import { CategoryService } from '../../../services/category.service';
+import { Recipe, Category } from '../../../models';
 @Component({
   selector: 'app-recipe-list',
   templateUrl: './recipe-list.component.html',

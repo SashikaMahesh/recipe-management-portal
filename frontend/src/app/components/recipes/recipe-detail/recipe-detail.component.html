@@ -11,7 +11,7 @@
       
       <div class="recipe-meta">
         <div class="rating-display">
-          <mat-icon *ngFor="let star of getRatingStars(recipe.averageRating)" class="star-icon">
+          <mat-icon *ngFor="let star of getRatingStars(recipe?.averageRating ?? 0)" class="star-icon">
             {{ star }}
           </mat-icon>
           <span class="rating-text">{{ recipe.averageRating | number:'1.1-1' }} ({{ recipe.totalRatings }} reviews)</span>
@@ -35,9 +35,9 @@
         </div>
 
         <div class="recipe-tags">
-          <mat-chip-list>
-            <mat-chip *ngFor="let tag of recipe.tags">{{ tag | titlecase }}</mat-chip>
-          </mat-chip-list>
+          <mat-chip-listbox>
+            <mat-chip-option *ngFor="let tag of recipe.tags">{{ tag | titlecase }}</mat-chip-option>
+          </mat-chip-listbox>
         </div>
 
         <div class="author-info">

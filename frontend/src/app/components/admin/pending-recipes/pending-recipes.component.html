@@ -6,11 +6,11 @@
     </div>
     
     <div class="header-stats">
-      <mat-chip-list>
-        <mat-chip color="accent" selected>
+      <mat-chip-listbox>
+        <mat-chip-option color="accent" selected>
           {{ pendingRecipes.length }} pending
-        </mat-chip>
-      </mat-chip-list>
+         </mat-chip-option>
+      </mat-chip-listbox>
     </div>
   </div>
 
@@ -56,9 +56,9 @@
           </div>
 
           <div class="recipe-tags">
-            <mat-chip-list>
-              <mat-chip *ngFor="let tag of recipe.tags">{{ tag | titlecase }}</mat-chip>
-            </mat-chip-list>
+            <mat-chip-listbox>
+              <mat-chip-option *ngFor="let tag of recipe.tags">{{ tag | titlecase }}</mat-chip-option>
+            </mat-chip-listbox>
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RecipeService } from '../../services/recipe.service';
-import { RatingService } from '../../services/rating.service';
-import { AuthService } from '../../services/auth.service';
-import { Recipe, Rating, User } from '../../models';
+import { RecipeService } from '../../../services/recipe.service';
+import { RatingService } from '../../../services/rating.service';
+import { AuthService } from '../../../services/auth.service';
+import { Recipe, Rating, User } from '../../../models';
 
 @Component({
   selector: 'app-recipe-detail',

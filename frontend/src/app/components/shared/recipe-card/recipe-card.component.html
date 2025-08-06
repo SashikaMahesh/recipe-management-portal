@@ -2,9 +2,9 @@
   <div class="card-image-container">
     <img [src]="getPrimaryImage()" [alt]="recipe.title" class="card-image">
     <div class="image-overlay">
-      <mat-chip-list class="tag-chips">
-        <mat-chip *ngFor="let tag of recipe.tags.slice(0, 2)">{{ tag }}</mat-chip>
-      </mat-chip-list>
+      <mat-chip-listbox class="tag-chips">
+        <mat-chip-option *ngFor="let tag of recipe.tags.slice(0, 2)">{{ tag }}</mat-chip-option>
+      </mat-chip-listbox>
     </div>
   </div>
 

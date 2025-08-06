@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Rating } from '../../models';
+import { Rating } from '../../../models';
 
 @Component({
   selector: 'app-rating',
