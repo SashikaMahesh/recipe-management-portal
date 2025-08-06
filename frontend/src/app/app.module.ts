@@ -9,6 +9,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { RecipeListComponent } from './components/recipe-list/recipe-list.component';
 import { RecipeCardComponent } from './components/recipe-card/recipe-card.component';
 import { RecipeDetailComponent } from './components/recipe-detail/recipe-detail.component';
+import { RatingComponent } from './components/rating/rating.component';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { RecipeDetailComponent } from './components/recipe-detail/recipe-detail.
     LoginComponent,
     RecipeListComponent,
     RecipeCardComponent,
-    RecipeDetailComponent
+    RecipeDetailComponent,
+    RatingComponent
   ],
   imports: [
     BrowserModule,
