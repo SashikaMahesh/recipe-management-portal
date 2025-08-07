@@ -23,7 +23,7 @@
           <mat-error>{{ getErrorMessage('password') }}</mat-error>
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" class="full-width submit-btn" 
+        <button mat-raised-button color="primary" type="submit" class="full-width submit-btn"
                 [disabled]="!loginForm.valid || isLoading">
           <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
           {{ isLoading ? 'Logging in...' : 'Login' }}

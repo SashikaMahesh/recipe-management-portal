@@ -21,6 +21,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import {MatDividerModule} from '@angular/material/divider';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -40,6 +41,7 @@ import { NavigationComponent } from './components/shared/navigation/navigation.c
 import { RecipeCardComponent } from './components/shared/recipe-card/recipe-card.component';
 import { RatingComponent } from './components/shared/rating/rating.component';
 import { ConfirmDialogComponent } from './components/shared/confirm-dialog/confirm-dialog.component';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 @NgModule({
   declarations: [
@@ -68,6 +70,7 @@ import { ConfirmDialogComponent } from './components/shared/confirm-dialog/confi
     // Material Modules
     MatToolbarModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
@@ -88,7 +91,8 @@ import { ConfirmDialogComponent } from './components/shared/confirm-dialog/confi
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
       multi: true
-    }
+    },
+    provideAnimationsAsync()
   ],
   bootstrap: [AppComponent]
 })

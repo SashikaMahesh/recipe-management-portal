@@ -4,76 +4,168 @@
       <mat-card-title>Create Account</mat-card-title>
       <mat-card-subtitle>Join our recipe community</mat-card-subtitle>
     </mat-card-header>
-
     <mat-card-content>
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Email and Username Row -->
         <div class="form-row">
           <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Username</mat-label>
-            <input matInput formControlName="username">
-            <mat-icon matSuffix>person</mat-icon>
-            <mat-error>{{ getErrorMessage('username') }}</mat-error>
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              formControlName="email"
+              type="email"
+              aria-describedby="email-error"
+              autocomplete="email"
+            />
+            <mat-error id="email-error">{{
+              getErrorMessage("email")
+            }}</mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Email</mat-label>
-            <input matInput formControlName="email" type="email">
-            <mat-icon matSuffix>email</mat-icon>
-            <mat-error>{{ getErrorMessage('email') }}</mat-error>
+            <mat-label>Username</mat-label>
+            <input
+              matInput
+              formControlName="username"
+              aria-describedby="username-error"
+              autocomplete="username"
+            />
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error id="username-error">{{
+              getErrorMessage("username")
+            }}</mat-error>
           </mat-form-field>
         </div>
 
+        <!-- Password Fields -->
         <div class="form-row">
           <mat-form-field appearance="outline" class="half-width">
             <mat-label>Password</mat-label>
-            <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'">
-            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
-              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            <input
+              matInput
+              formControlName="password"
+              [type]="hidePassword ? 'password' : 'text'"
+              aria-describedby="password-error"
+              autocomplete="new-password"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hidePassword = !hidePassword"
+              aria-label="Toggle password visibility"
+            >
+              <mat-icon>{{
+                hidePassword ? "visibility_off" : "visibility"
+              }}</mat-icon>
             </button>
-            <mat-error>{{ getErrorMessage('password') }}</mat-error>
+            <mat-error id="password-error">{{
+              getErrorMessage("password")
+            }}</mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="half-width">
             <mat-label>Confirm Password</mat-label>
-            <input matInput formControlName="confirmPassword" [type]="hideConfirmPassword ? 'password' : 'text'">
-            <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword">
-              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            <input
+              matInput
+              formControlName="confirmPassword"
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              aria-describedby="confirm-password-error"
+              autocomplete="new-password"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hideConfirmPassword = !hideConfirmPassword"
+              aria-label="Toggle confirm password visibility"
+            >
+              <mat-icon>{{
+                hideConfirmPassword ? "visibility_off" : "visibility"
+              }}</mat-icon>
             </button>
-            <mat-error>{{ getErrorMessage('confirmPassword') }}</mat-error>
+            <mat-error id="confirm-password-error">{{
+              getErrorMessage("confirmPassword")
+            }}</mat-error>
           </mat-form-field>
         </div>
 
+        <!-- Profile Information -->
         <div formGroupName="profile">
           <div class="form-row">
             <mat-form-field appearance="outline" class="half-width">
-              <mat-label>First Name (Optional)</mat-label>
-              <input matInput formControlName="firstName">
+              <mat-label>First Name</mat-label>
+              <input
+                matInput
+                formControlName="firstName"
+                autocomplete="given-name"
+              />
+              <mat-error>{{ getProfileErrorMessage("firstName") }}</mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="half-width">
-              <mat-label>Last Name (Optional)</mat-label>
-              <input matInput formControlName="lastName">
+              <mat-label>Last Name</mat-label>
+              <input
+                matInput
+                formControlName="lastName"
+                autocomplete="family-name"
+              />
+              <mat-error>{{ getProfileErrorMessage("lastName") }}</mat-error>
             </mat-form-field>
           </div>
 
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Bio (Optional)</mat-label>
-            <textarea matInput formControlName="bio" rows="3" 
-                      placeholder="Tell us about yourself..."></textarea>
+            <textarea
+              matInput
+              formControlName="bio"
+              rows="3"
+              placeholder="Tell us about yourself..."
+            ></textarea>
           </mat-form-field>
         </div>
 
-        <button mat-raised-button color="primary" type="submit" class="full-width submit-btn" 
-                [disabled]="!registerForm.valid || isLoading">
+        <!-- Terms and Conditions -->
+        <div class="terms-container">
+          <mat-checkbox
+            formControlName="acceptTerms"
+            color="primary"
+            id="terms-checkbox"
+            class="terms-checkbox"
+          >
+            I agree to the <a href="#" target="_blank">Terms of Service</a> and
+            <a href="#" target="_blank">Privacy Policy</a>
+          </mat-checkbox>
+          <div class="error-container">
+            <mat-error
+              *ngIf="
+                registerForm.get('acceptTerms')?.hasError('required') &&
+                registerForm.get('acceptTerms')?.touched
+              "
+            >
+              You must accept the terms and conditions to continue
+            </mat-error>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width submit-btn"
+          [disabled]="!registerForm.valid || isLoading"
+        >
           <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
-          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          <span *ngIf="!isLoading">Create Account</span>
+          <span *ngIf="isLoading">Creating Account...</span>
         </button>
       </form>
     </mat-card-content>
 
     <mat-card-actions>
       <p class="auth-link">
-        Already have an account? 
+        Already have an account?
         <a routerLink="/login">Login here</a>
       </p>
     </mat-card-actions>
