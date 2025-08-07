@@ -1,0 +1,540 @@
+// Variables for consistent theming
+$primary-purple: #6f42c1;
+$light-purple: #8a63d2;
+$dark-purple: #5a3a9a;
+$accent-purple: #9c7ae0;
+$card-shadow: 0 8px 32px rgba(111, 66, 193, 0.1);
+$card-hover-shadow: 0 12px 48px rgba(111, 66, 193, 0.15);
+$glass-backdrop: rgba(255, 255, 255, 0.7);
+$border-radius: 16px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Container and Layout
+.my-recipes-container {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 2rem;
+  
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}
+
+// Page Header
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 2rem 0;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+}
+
+.header-content {
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $primary-purple, $accent-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+    padding: 0.1rem 0;
+    
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
+  }
+  
+  p {
+    font-size: 1.2rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+.header-actions {
+  button {
+    background: linear-gradient(135deg, $primary-purple, $light-purple) !important;
+    color: white !important;
+    border-radius: $border-radius !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    box-shadow: $card-shadow !important;
+    transition: $transition !important;
+    text-transform: none !important;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $card-hover-shadow !important;
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    mat-icon {
+      margin-right: 0.5rem;
+      font-size: 1.2rem !important;
+      width: 1.2rem !important;
+      height: 1.2rem !important;
+    }
+  }
+}
+
+// Filters Card
+.filters-card {
+  background: $glass-backdrop !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: $border-radius !important;
+  box-shadow: $card-shadow !important;
+  margin-bottom: 2rem !important;
+  transition: $transition !important;
+  
+  &:hover {
+    box-shadow: $card-hover-shadow !important;
+  }
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.search-field, .status-field {
+  width: 100% !important;
+  
+  .mat-mdc-form-field-wrapper {
+    border-radius: 12px !important;
+    overflow: hidden;
+  }
+  
+  .mat-mdc-text-field-wrapper {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 12px !important;
+    transition: $transition !important;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.9) !important;
+    }
+  }
+  
+  .mat-mdc-form-field-focus-overlay {
+    background: rgba($primary-purple, 0.05) !important;
+  }
+  
+  input, .mat-mdc-select-trigger {
+    font-size: 1rem !important;
+    color: rgba(0, 0, 0, 0.87) !important;
+  }
+}
+
+// Loading Container
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+  
+  mat-spinner {
+    ::ng-deep circle {
+      stroke: $primary-purple;
+    }
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: $glass-backdrop;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $border-radius;
+  box-shadow: $card-shadow;
+  
+  mat-icon {
+    font-size: 4rem;
+    width: 4rem;
+    height: 4rem;
+    color: $accent-purple;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    color: rgba(0, 0, 0, 0.8);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  button {
+    background: linear-gradient(135deg, $primary-purple, $light-purple) !important;
+    color: white !important;
+    border-radius: $border-radius !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 600 !important;
+    box-shadow: $card-shadow !important;
+    transition: $transition !important;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $card-hover-shadow !important;
+    }
+    
+    mat-icon {
+      margin-right: 0.5rem;
+      font-size: 1.2rem !important;
+      width: 1.2rem !important;
+      height: 1.2rem !important;
+    }
+  }
+}
+
+// Recipes Grid
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+// Recipe Cards
+.recipe-card {
+  background: $glass-backdrop !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: $border-radius !important;
+  box-shadow: $card-shadow !important;
+  transition: $transition !important;
+  overflow: hidden !important;
+  position: relative;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $card-hover-shadow !important;
+    
+    .card-image img {
+      transform: scale(1.05);
+    }
+  }
+  
+  .card-image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: $border-radius $border-radius 0 0;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: $transition;
+    }
+    
+    .status-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      
+      mat-chip {
+        border-radius: 20px !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        backdrop-filter: blur(10px) !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        color: rgba(0, 0, 0, 0.8) !important;
+        
+        &.mat-mdc-chip-selected.mat-primary {
+          background: rgba($primary-purple, 0.9) !important;
+          color: white !important;
+        }
+        
+        &.mat-mdc-chip-selected.mat-accent {
+          background: rgba($accent-purple, 0.9) !important;
+          color: white !important;
+        }
+        
+        &.mat-mdc-chip-selected.mat-warn {
+          background: rgba(244, 67, 54, 0.9) !important;
+          color: white !important;
+        }
+      }
+    }
+  }
+  
+  mat-card-content {
+    padding: 1.5rem !important;
+    
+    .recipe-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.87);
+      margin: 0 0 0.75rem 0;
+      cursor: pointer;
+      transition: $transition;
+      line-height: 1.4;
+      
+      &:hover {
+        color: $primary-purple;
+      }
+    }
+    
+    .recipe-description {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+  }
+  
+  .recipe-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    
+    .meta-info {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.85rem;
+        color: rgba(0, 0, 0, 0.6);
+        font-weight: 500;
+        
+        mat-icon {
+          font-size: 1rem;
+          width: 1rem;
+          height: 1rem;
+          color: $accent-purple;
+        }
+      }
+    }
+    
+    .recipe-stats {
+      .views {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.85rem;
+        color: rgba(0, 0, 0, 0.6);
+        font-weight: 500;
+        
+        mat-icon {
+          font-size: 1rem;
+          width: 1rem;
+          height: 1rem;
+          color: $accent-purple;
+        }
+      }
+    }
+  }
+  
+  .admin-review {
+    background: rgba(244, 67, 54, 0.05);
+    border: 1px solid rgba(244, 67, 54, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      
+      mat-icon {
+        font-size: 1.2rem;
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+      
+      strong {
+        color: rgba(0, 0, 0, 0.8);
+        font-weight: 600;
+      }
+    }
+    
+    p {
+      margin: 0 0 0.5rem 0;
+      color: rgba(0, 0, 0, 0.7);
+      line-height: 1.4;
+    }
+    
+    small {
+      color: rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+    }
+  }
+  
+  .card-actions {
+    padding: 1rem 1.5rem !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 0.5rem !important;
+    
+    button {
+      border-radius: 12px !important;
+      padding: 0.5rem 1rem !important;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: $transition !important;
+      text-transform: none !important;
+      min-width: auto !important;
+      flex: 1 !important;
+      
+      &:not(.mat-warn) {
+        color: $primary-purple !important;
+        
+        &:hover {
+          background: rgba($primary-purple, 0.1) !important;
+          transform: translateY(-1px);
+        }
+      }
+      
+      &.mat-warn {
+        color: #f44336 !important;
+        
+        &:hover {
+          background: rgba(244, 67, 54, 0.1) !important;
+          transform: translateY(-1px);
+        }
+      }
+      
+      mat-icon {
+        font-size: 1.1rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-right: 0.25rem;
+      }
+    }
+  }
+}
+
+// Responsive Design Enhancements
+@media (max-width: 480px) {
+  .my-recipes-container {
+    padding: 0.5rem;
+  }
+  
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .recipe-card {
+    .card-image {
+      height: 200px;
+    }
+    
+    .recipe-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      
+      .meta-info {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+    
+    .card-actions {
+      flex-direction: column !important;
+      
+      button {
+        width: 100% !important;
+      }
+    }
+  }
+}
+
+// Custom Material Design Overrides
+::ng-deep {
+  // Mat-chip styling
+  .mat-mdc-chip {
+    --mdc-chip-container-height: 28px;
+    --mdc-chip-label-text-size: 0.8rem;
+    --mdc-chip-label-text-weight: 600;
+  }
+  
+  // Mat-card styling
+  .mat-mdc-card {
+    --mdc-card-container-color: transparent;
+  }
+  
+  // Mat-button ripple effect
+  .mat-ripple-element {
+    background-color: rgba($primary-purple, 0.1) !important;
+  }
+  
+  // Mat-form-field focus color
+  .mat-mdc-form-field.mat-focused {
+    .mat-mdc-form-field-focus-overlay {
+      opacity: 0.05;
+    }
+    
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $primary-purple !important;
+      border-width: 2px !important;
+    }
+    
+    .mat-mdc-form-field-label {
+      color: $primary-purple !important;
+    }
+  }
+  
+  // Scrollbar styling
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba($primary-purple, 0.3);
+    border-radius: 4px;
+    
+    &:hover {
+      background: rgba($primary-purple, 0.5);
+    }
+  }
+}

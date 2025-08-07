@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { MatChipInputEvent } from '@angular/material/chips';
 import { RecipeService } from '../../../services/recipe.service';
 import { CategoryService } from '../../../services/category.service';
 import { Recipe, Category } from '../../../models';
@@ -11,7 +9,7 @@ import { Recipe, Category } from '../../../models';
 @Component({
   selector: 'app-recipe-form',
   templateUrl: './recipe-form.component.html',
-  styleUrls: ['./recipe-form.component.scss']
+  styleUrls: ['./recipe-form.component.scss'],
 })
 export class RecipeFormComponent implements OnInit {
   recipeForm!: FormGroup;
@@ -22,8 +20,19 @@ export class RecipeFormComponent implements OnInit {
   selectedFiles: File[] = [];
   previewUrls: string[] = [];
   
-  readonly separatorKeysCodes = [ENTER, COMMA] as const;
-  availableTags = ['traditional', 'sweet', 'spicy', 'vegan', 'vegetarian', 'gluten-free', 'dairy-free', 'quick', 'healthy'];
+  formSubmitted = false;
+
+  availableTags = [
+    'traditional',
+    'sweet',
+    'spicy',
+    'vegan',
+    'vegetarian',
+    'gluten-free',
+    'dairy-free',
+    'quick',
+    'healthy',
+  ];
   selectedTags: string[] = [];
 
   constructor(
@@ -56,7 +65,7 @@ export class RecipeFormComponent implements OnInit {
       servings: ['', [Validators.required, Validators.min(1)]],
       difficulty: ['medium', [Validators.required]],
       ingredients: this.fb.array([this.createIngredientForm()]),
-      steps: this.fb.array([this.createStepForm()])
+      steps: this.fb.array([this.createStepForm()]),
     });
   }
 
@@ -64,7 +73,7 @@ export class RecipeFormComponent implements OnInit {
     return this.fb.group({
       name: ['', [Validators.required]],
       quantity: ['', [Validators.required]],
-      unit: ['', [Validators.required]]
+      unit: ['', [Validators.required]],
     });
   }
 
@@ -72,7 +81,7 @@ export class RecipeFormComponent implements OnInit {
     return this.fb.group({
       stepNumber: [1, [Validators.required]],
       instruction: ['', [Validators.required]],
-      duration: ['']
+      duration: [''],
     });
   }
 
@@ -117,9 +126,83 @@ export class RecipeFormComponent implements OnInit {
   loadCategories(): void {
     this.categoryService.getCategories().subscribe({
       next: (categories) => {
-        this.categories = categories;
-      }
+        // If no categories returned, use default ones
+        if (categories.length === 0) {
+          this.categories = this.getDefaultCategories();
+        } else {
+          this.categories = categories;
+        }
+      },
+      error: () => {
+        // If there's an error, use default categories
+        this.categories = this.getDefaultCategories();
+      },
     });
+  }
+
+  getDefaultCategories(): Category[] {
+    return [
+      {
+        _id: 'appetizers',
+        name: 'Appetizers',
+        description: 'Starters and finger foods',
+        isActive: true,
+      },
+      {
+        _id: 'main-course',
+        name: 'Main Course',
+        description: 'Primary dishes',
+        isActive: true,
+      },
+      {
+        _id: 'desserts',
+        name: 'Desserts',
+        description: 'Sweet treats',
+        isActive: true,
+      },
+      {
+        _id: 'beverages',
+        name: 'Beverages',
+        description: 'Drinks and refreshments',
+        isActive: true,
+      },
+      {
+        _id: 'salads',
+        name: 'Salads',
+        description: 'Fresh and healthy salads',
+        isActive: true,
+      },
+      {
+        _id: 'soups',
+        name: 'Soups',
+        description: 'Hot and cold soups',
+        isActive: true,
+      },
+      {
+        _id: 'breakfast',
+        name: 'Breakfast',
+        description: 'Morning meals',
+        isActive: true,
+      },
+      {
+        _id: 'pasta',
+        name: 'Pasta',
+        description: 'Pasta dishes',
+        isActive: true,
+      },
+      {
+        _id: 'seafood',
+        name: 'Seafood',
+        description: 'Fish and shellfish dishes',
+        isActive: true,
+      },
+      {
+        _id: 'vegetarian',
+        name: 'Vegetarian',
+        description: 'Meat-free dishes',
+        isActive: true,
+      },
+    ];
   }
 
   loadRecipe(id: string): void {
@@ -130,7 +213,7 @@ export class RecipeFormComponent implements OnInit {
       error: () => {
         this.snackBar.open('Recipe not found', 'Close', { duration: 3000 });
         this.router.navigate(['/my-recipes']);
-      }
+      },
     });
   }
 
@@ -148,22 +231,26 @@ export class RecipeFormComponent implements OnInit {
 
     // Populate ingredients
     this.ingredients.clear();
-    recipe.ingredients.forEach(ingredient => {
-      this.ingredients.push(this.fb.group({
-        name: [ingredient.name, [Validators.required]],
-        quantity: [ingredient.quantity, [Validators.required]],
-        unit: [ingredient.unit, [Validators.required]]
-      }));
+    recipe.ingredients.forEach((ingredient) => {
+      this.ingredients.push(
+        this.fb.group({
+          name: [ingredient.name, [Validators.required]],
+          quantity: [ingredient.quantity, [Validators.required]],
+          unit: [ingredient.unit, [Validators.required]],
+        })
+      );
     });
 
     // Populate steps
     this.steps.clear();
-    recipe.steps.forEach(step => {
-      this.steps.push(this.fb.group({
-        stepNumber: [step.stepNumber, [Validators.required]],
-        instruction: [step.instruction, [Validators.required]],
-        duration: [step.duration || '']
-      }));
+    recipe.steps.forEach((step) => {
+      this.steps.push(
+        this.fb.group({
+          stepNumber: [step.stepNumber, [Validators.required]],
+          instruction: [step.instruction, [Validators.required]],
+          duration: [step.duration || ''],
+        })
+      );
     });
   }
 
@@ -186,61 +273,51 @@ export class RecipeFormComponent implements OnInit {
     this.previewUrls.splice(index, 1);
   }
 
-  addTag(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim().toLowerCase();
-    
-    if (value && !this.selectedTags.includes(value)) {
-      this.selectedTags.push(value);
-    }
-    
-    event.chipInput!.clear();
-  }
-
-  removeTag(tag: string): void {
+  toggleTag(tag: string): void {
     const index = this.selectedTags.indexOf(tag);
     if (index >= 0) {
       this.selectedTags.splice(index, 1);
+    } else {
+      this.selectedTags.push(tag);
     }
   }
 
   onSubmit(): void {
-    if (this.recipeForm.valid) {
-      this.isLoading = true;
-      
-      const formData = new FormData();
-      
-      // Add form fields
-      Object.keys(this.recipeForm.value).forEach(key => {
-        if (key === 'ingredients' || key === 'steps') {
-          formData.append(key, JSON.stringify(this.recipeForm.value[key]));
-        } else {
-          formData.append(key, this.recipeForm.value[key]);
-        }
-      });
-      
-      // Add tags
-      formData.append('tags', JSON.stringify(this.selectedTags));
-      
-      // Add images
-      this.selectedFiles.forEach(file => {
-        formData.append('images', file);
-      });
+    this.formSubmitted = true;
 
-      const request = this.isEditMode 
-        ? this.recipeService.updateRecipe(this.recipeId!, formData)
-        : this.recipeService.createRecipe(formData);
+    if (this.recipeForm.valid && this.selectedTags.length > 0) {
+      this.isLoading = true;
+
+      const payload = {
+        ...this.recipeForm.value,
+        tags: this.selectedTags,
+        category: this.recipeForm.value.category,
+      };
+
+      const request = this.isEditMode
+        ? this.recipeService.updateRecipe(this.recipeId!, payload)
+        : this.recipeService.createRecipe(payload);
 
       request.subscribe({
         next: () => {
-          const message = this.isEditMode ? 'Recipe updated successfully!' : 'Recipe created successfully!';
+          const message = this.isEditMode
+            ? 'Recipe updated successfully!'
+            : 'Recipe created successfully!';
           this.snackBar.open(message, 'Close', { duration: 3000 });
           this.router.navigate(['/my-recipes']);
         },
         error: (error) => {
-          this.snackBar.open(error.error.message || 'Failed to save recipe', 'Close', { duration: 3000 });
+          this.snackBar.open(
+            error.error.message || 'Failed to save recipe',
+            'Close',
+            { duration: 3000 }
+          );
           this.isLoading = false;
         }
       });
+    } else {
+      // Handle form validation errors
+      this.snackBar.open('Please fill all required fields and select at least one tag', 'Close', { duration: 3000 });
     }
   }
 }
