@@ -1,0 +1,20 @@
+
+RECIPE PORTAL - INITIAL ADMIN SETUP
+===================================
+✅ Admin Created: 2025-08-20T02:41:44.014Z
+📧 Email: admin@portal.com
+👤 Username: admin
+🔐 Default Password: Admin@123
+
+⚠️  SECURITY NOTICE:
+- Please login and change the password immediately
+- Delete this file after initial setup
+- Create additional admin users through the admin panel
+
+🔗 Next Steps:
+1. Start the application
+2. Navigate to /login
+3. Login with the credentials above
+4. Change password in profile settings
+5. Create additional admin users if needed
+      

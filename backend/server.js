@@ -2,6 +2,7 @@ const express=require('express');
 const mongoose=require('mongoose');
 const cors=require('cors');
 const path=require('path');
+const { connectDB } = require('./config/database');
 require('dotenv').config();
 const app=express();
 
@@ -11,12 +12,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// MongoDB connection
-mongoose.connect(process.env.MONGO_URI).then(() => {
-    console.log('MongoDB connected successfully');
-}).catch(err => {
-    console.error('MongoDB connection error:', err);
-});
+// Connect to MongoDB
+connectDB();
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
