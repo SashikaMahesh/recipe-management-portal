@@ -4,16 +4,26 @@
     <div class="hero-content">
       <h1 class="hero-title">Discover Amazing Recipes</h1>
       <p class="hero-subtitle">
-        Share your culinary creations and explore recipes from food lovers around the world
+        Share your culinary creations and explore recipes from food lovers
+        around the world
       </p>
-      
+
       <div class="hero-actions">
-        <button mat-raised-button color="primary" size="large" (click)="getStarted()">
+        <button
+          mat-raised-button
+          color="primary"
+          size="large"
+          (click)="getStarted()"
+        >
           <mat-icon>add</mat-icon>
-          {{ currentUser ? 'Share Your Recipe' : 'Get Started' }}
+          {{ currentUser ? "Share Your Recipe" : "Get Started" }}
         </button>
-        
-        <button mat-stroked-button color="primary" (click)="navigateToRecipes()">
+
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="navigateToRecipes()"
+        >
           <mat-icon>explore</mat-icon>
           Explore Recipes
         </button>
@@ -48,13 +58,17 @@
     </div>
 
     <div class="categories-grid">
-      <mat-card *ngFor="let category of categories" 
-                class="category-card"
-                (click)="navigateToRecipes(category._id)">
-        <div class="category-image">
-          <img [src]="category.image || '/assets/images/default-category.jpg'" 
-               [alt]="category.name">
-        </div>
+      <mat-card
+        *ngFor="let category of categories"
+        class="category-card"
+        (click)="navigateToRecipes(category._id)"
+      >
+        <!-- <div class="category-image">
+          <img
+            [src]="category.image || '/assets/images/default-category.jpg'"
+            [alt]="category.name"
+          />
+        </div> -->
         <mat-card-content>
           <h3>{{ category.name }}</h3>
           <p>{{ category.description }}</p>
@@ -82,9 +96,7 @@
     </div>
 
     <div *ngIf="!isLoading" class="recipes-grid">
-      <app-recipe-card 
-        *ngFor="let recipe of featuredRecipes" 
-        [recipe]="recipe">
+      <app-recipe-card *ngFor="let recipe of featuredRecipes" [recipe]="recipe">
       </app-recipe-card>
     </div>
 
@@ -101,14 +113,17 @@
     <mat-card class="cta-card">
       <mat-card-content>
         <h2>Ready to Share Your Recipes?</h2>
-        <p>Join our community of food enthusiasts and start sharing your culinary creations today!</p>
-        
+        <p>
+          Join our community of food enthusiasts and start sharing your culinary
+          creations today!
+        </p>
+
         <div class="cta-actions">
           <button mat-raised-button color="primary" routerLink="/register">
             <mat-icon>person_add</mat-icon>
             Join Now
           </button>
-          
+
           <button mat-stroked-button routerLink="/login">
             <mat-icon>login</mat-icon>
             Sign In
